@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Web app ---
+node_modules/
+dist/
+public/wasm/
+*.local
+.env
+.env.*
+!.env.example
