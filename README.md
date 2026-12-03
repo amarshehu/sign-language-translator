@@ -1,57 +1,46 @@
 # Sign Language Translator
 
-A real-time application that recognizes sign language hand gestures through a webcam and converts them into text. The goal of this project is to make everyday communication easier between deaf or hard-of-hearing people and those who do not know sign language.
+A real-time sign language **fingerspelling** translator that runs **entirely in your browser**. Show
+your hand to the camera, sign letters, and watch them turn into text. Nothing to install, and your video
+never leaves your device.
 
-## Overview
-
-The application captures live video, detects the position of the hand, and classifies each gesture as a letter of the sign language alphabet. Recognized letters are combined into words and displayed on screen as the user signs.
+> **Status:** early preview (Day 1 of 10). See [`docs/ROADMAP.md`](docs/ROADMAP.md) and
+> [`docs/PROGRESS.md`](docs/PROGRESS.md).
 
 ## Features
+- Real-time hand tracking (21 landmarks) on phone or laptop
+- Letter recognition, with letters combined into words (hold a sign to commit it; lower your hand to add a space)
+- 🔊 Read the text aloud
+- **Teach mode:** teach the app the alphabet of *your* sign language in a few minutes. Samples are saved
+  in your browser and can be exported or imported.
+- 🔒 Private by design: no server, no accounts, no tracking
 
-- Real-time hand detection and tracking
-- Recognition of sign language alphabet letters
-- Letter-by-letter construction of words and sentences
-- Lightweight and runs on a standard laptop webcam
+## Tech stack
+| Part | Choice | Why |
+|---|---|---|
+| App | TypeScript and [Vite](https://vite.dev) | Fast, typed, and builds to a static site |
+| Hand tracking | [MediaPipe Tasks Vision](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) (WASM, GPU or CPU) | Accurate, runs on the device, and works on mobile browsers |
+| Classifier | k-NN (Teach mode), then a small MLP trained in Python | Learns instantly, then improves with a pre-trained model |
+| Hosting | GitHub Pages via GitHub Actions | Free and HTTPS (which the camera needs); deploys on every push to `main` |
+| Training | Python, MediaPipe, scikit-learn or PyTorch (`training/`) | Offline only, never shipped |
 
-## Technologies
-
-- Python
-- OpenCV for video capture and image processing
-- MediaPipe for hand landmark detection
-- TensorFlow for gesture classification
-
-## Installation
-
-Clone the repository and install the required dependencies:
-
+## Run locally
 ```bash
 git clone https://github.com/amarshehu/sign-language-translator.git
 cd sign-language-translator
-pip install -r requirements.txt
+npm ci
+npm run dev      # open the printed URL; use the "Network" URL to test from your phone
+npm test         # unit tests
+npm run build    # production build in dist/
 ```
+Requires Node 20+. Camera access needs `https://` or `localhost`.
 
-## Usage
-
-Run the application with:
-
-```bash
-python main.py
-```
-
-Position your hand clearly in front of the camera. The recognized letter will appear on screen in real time.
-
-## Future Improvements
-
-- Recognition of complete words and common phrases
-- Text-to-speech output
-- Support for Albanian Sign Language
-- Improved accuracy in low-light conditions
+## Security and privacy
+No API keys, no backend, no third-party requests at runtime, and a strict Content Security Policy.
+See [SECURITY.md](SECURITY.md).
 
 ## Author
-
-Amar Shehu
-GitHub: [amarshehu](https://github.com/amarshehu)
+Amar Shehu · [github.com/amarshehu](https://github.com/amarshehu)
 
 ## License
-
-This project is licensed under the MIT License.
+MIT

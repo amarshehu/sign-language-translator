@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Content-Security-Policy is injected at build time (vite.config.ts). -->
+    <meta name="referrer" content="no-referrer" />
+    <meta name="description" content="Sign language fingerspelling translator that runs privately in your browser." />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Sign Translator</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Sign Translator</h1>
+      <span class="badge" title="Video is processed on your device and never uploaded">🔒 On-device</span>
+    </header>
+
+    <main class="layout">
+      <section class="stage" aria-label="Camera">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay" aria-hidden="true"></canvas>
+        <div id="letter" class="letter" aria-live="polite"></div>
+        <div id="hold" class="hold" aria-hidden="true"><div id="holdBar"></div></div>
+        <div id="startPanel" class="start-panel">
+          <p>Fingerspell letters to the camera and watch them turn into text.</p>
+          <button id="startBtn" class="primary">Start camera</button>
+          <p class="fine">Your video never leaves this device.</p>
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </section>
+
+      <section class="panel" aria-label="Transcript">
+        <div class="transcript-head">
+          <h2>Text</h2>
+          <div class="row">
+            <button id="speakBtn" title="Read aloud">🔊 Speak</button>
+            <button id="backBtn" title="Delete last character">⌫</button>
+            <button id="clearBtn">Clear</button>
+          </div>
+        </div>
+        <p id="transcript" class="transcript" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" aria-label="Teach mode">
+        <details id="teach">
+          <summary>Teach mode — record your own signs</summary>
+          <p class="fine">
+            Pick a letter, hold the sign in front of the camera and press <b>Record</b>. Record each letter a few times,
+            from slightly different angles. Samples are stored only in this browser.
+          </p>
+          <div class="row">
+            <label for="labelSelect">Letter</label>
+            <select id="labelSelect"></select>
+            <button id="recordBtn" class="primary">Record 40 frames</button>
+          </div>
+          <div id="counts" class="counts"></div>
+          <div class="row">
+            <button id="exportBtn">Export samples</button>
+            <label class="file-btn">Import samples<input id="importInput" type="file" accept="application/json,.json" /></label>
+            <button id="clearLabelBtn">Delete this letter</button>
+            <button id="clearAllBtn" class="danger">Delete all</button>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Early preview · fingerspelling only</span>
+      <a href="https://github.com/amarshehu/sign-language-translator" rel="noopener noreferrer" target="_blank">Source &amp; feedback</a>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
