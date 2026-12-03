@@ -2,6 +2,8 @@
 
 Read `docs/PROGRESS.md` first (newest entry = where we left off), then `docs/ROADMAP.md`.
 At the end of every session, add a dated entry to `docs/PROGRESS.md` and tick items in the roadmap.
+Every feature must also update the public docs: `docs/HOW-IT-WORKS.md` (how), `docs/DECISIONS.md` (why, as an ADR),
+`docs/ARCHITECTURE.md` (diagrams) and `docs/EXPLAIN-IT.md` (Q&A) where relevant. The user presents this repo publicly.
 
 ## What this is
 A browser app that reads sign language fingerspelling from the camera and shows the letters as text.

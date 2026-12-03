@@ -1,5 +1,13 @@
 # Sign Language Translator
 
+[![CI](https://github.com/amarshehu/sign-language-translator/actions/workflows/ci.yml/badge.svg)](https://github.com/amarshehu/sign-language-translator/actions/workflows/ci.yml)
+[![Deploy](https://github.com/amarshehu/sign-language-translator/actions/workflows/deploy.yml/badge.svg)](https://github.com/amarshehu/sign-language-translator/actions/workflows/deploy.yml)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
+![Privacy](https://img.shields.io/badge/video-never%20uploaded-success)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+**▶️ Try it live: https://amarshehu.github.io/sign-language-translator/**
+
 A real-time sign language **fingerspelling** translator that runs **entirely in your browser**. Show
 your hand to the camera, sign letters, and watch them turn into text. Nothing to install, and your video
 never leaves your device.
@@ -14,6 +22,27 @@ never leaves your device.
 - **Teach mode:** teach the app the alphabet of *your* sign language in a few minutes. Samples are saved
   in your browser and can be exported or imported.
 - 🔒 Private by design: no server, no accounts, no tracking
+
+## Documentation
+| Read this | If you want to… |
+|---|---|
+| [How it works](docs/HOW-IT-WORKS.md) | follow one sign from the camera to the text, step by step |
+| [Architecture](docs/ARCHITECTURE.md) | see diagrams of the system, the frame loop and the deploy pipeline |
+| [Design decisions](docs/DECISIONS.md) | understand *why* each technology was chosen |
+| [Explain it](docs/EXPLAIN-IT.md) | get ready-made explanations, common questions and a glossary |
+| [Roadmap](docs/ROADMAP.md) / [Progress log](docs/PROGRESS.md) | see what's done and what's next |
+| [Security](SECURITY.md) | read the security and privacy design |
+
+## How it works in 10 seconds
+```mermaid
+flowchart LR
+    A[📷 Camera] --> B[MediaPipe<br/>21 hand points]
+    B --> C[Normalize<br/>63 numbers]
+    C --> D[Classifier<br/>closest letter]
+    D --> E[Stabilizer<br/>hold to type]
+    E --> F[📝 Text + 🔊 speech]
+```
+Everything above runs **inside your browser**.
 
 ## Tech stack
 | Part | Choice | Why |

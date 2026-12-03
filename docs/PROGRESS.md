@@ -12,6 +12,10 @@ next, and any decisions or open questions. Newest entries go first.
   The first automatic run failed only because Pages wasn't enabled yet.
 - Live URL: https://amarshehu.github.io/sign-language-translator/
 - Note: this cloud container can't reach github.io (blocked by the proxy), so the user checks the live site.
+- Added a public documentation set: `docs/HOW-IT-WORKS.md`, `docs/ARCHITECTURE.md` (Mermaid diagrams,
+  all checked to render), `docs/DECISIONS.md` (ADRs) and `docs/EXPLAIN-IT.md` (pitches, Q&A, glossary).
+  The README now has badges, the live link and a docs index. The user wants the repo to explain itself.
+- **Rule going forward:** every feature updates the docs too: HOW-IT-WORKS for new parts, DECISIONS for new choices.
 
 **Next**
 - The user tests the live app tomorrow on desktop and phone, then reports bugs and needed edits.
