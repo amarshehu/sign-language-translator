@@ -26,7 +26,7 @@ Legend: 🖥️ = do on a **desktop/laptop**, 📱 = can be done on a **phone**,
 - 🤖 CI (tests, build and `npm audit` on every push) and a GitHub Pages deploy workflow.
 - 🤖 Unit tests (20), checked in headless Chromium with a fake camera.
 
-## Day 2 — First live deploy and device testing
+## Day 2 — First live deploy and device testing (deploy ✅, testing pending)
 - 🖥️ **You:** merge the Day 1 branch into `main` (or ask Claude to open a PR), then
   GitHub → Settings → Pages → Source = **GitHub Actions**.
 - 🤖 Add a PWA manifest and icons ("Add to Home Screen"), plus an offline cache for the model.

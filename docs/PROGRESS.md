@@ -5,6 +5,20 @@ next, and any decisions or open questions. Newest entries go first.
 
 ---
 
+## Day 2 (setup part) — 2026-12-03 ✅
+**Done**
+- PR #1 merged into `main`. The repo was made **public** (the user chose this over GitHub Pro or Cloudflare).
+- GitHub Pages turned on (Source = GitHub Actions). The "Deploy to GitHub Pages" run succeeded.
+  The first automatic run failed only because Pages wasn't enabled yet.
+- Live URL: https://amarshehu.github.io/sign-language-translator/
+- Note: this cloud container can't reach github.io (blocked by the proxy), so the user checks the live site.
+
+**Next**
+- The user tests the live app tomorrow on desktop and phone, then reports bugs and needed edits.
+- Then the rest of Day 2: PWA manifest, offline cache, and mobile fixes from the user's feedback.
+
+---
+
 ## Day 1 — 2026-12-03 ✅
 **Done**
 - Replaced the planned Python desktop app with a **browser app** (TypeScript, Vite and MediaPipe Tasks
