@@ -30,6 +30,7 @@ never leaves your device.
 | [Architecture](docs/ARCHITECTURE.md) | see diagrams of the system, the frame loop and the deploy pipeline |
 | [Design decisions](docs/DECISIONS.md) | understand *why* each technology was chosen |
 | [Explain it](docs/EXPLAIN-IT.md) | get ready-made explanations, common questions and a glossary |
+| [Development diary](docs/devlog/README.md) | read how it was built, day by day, from Day 1 to launch |
 | [Roadmap](docs/ROADMAP.md) / [Progress log](docs/PROGRESS.md) | see what's done and what's next |
 | [Security](SECURITY.md) | read the security and privacy design |
 

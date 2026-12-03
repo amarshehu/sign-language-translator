@@ -15,6 +15,8 @@ next, and any decisions or open questions. Newest entries go first.
 - Added a public documentation set: `docs/HOW-IT-WORKS.md`, `docs/ARCHITECTURE.md` (Mermaid diagrams,
   all checked to render), `docs/DECISIONS.md` (ADRs) and `docs/EXPLAIN-IT.md` (pitches, Q&A, glossary).
   The README now has badges, the live link and a docs index. The user wants the repo to explain itself.
+- Started the public development diary `docs/devlog/` (Day 1 and Day 2 pages).
+- **Next session:** the user tests the live app first, then we work. They asked for no app changes until then.
 - **Rule going forward:** every feature updates the docs too: HOW-IT-WORKS for new parts, DECISIONS for new choices.
 
 **Next**
